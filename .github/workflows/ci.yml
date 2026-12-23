@@ -1,0 +1,108 @@
+name: Lumia CI/CD & Security
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-typecheck:
+    name: Lint & Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+
+  integration-tests:
+    name: Integration Tests (PostgreSQL)
+    runs-on: ubuntu-latest
+    needs: lint-and-typecheck
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lumia
+          POSTGRES_PASSWORD: lumia_ci_password
+          POSTGRES_DB: lumia_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://lumia:lumia_ci_password@localhost:5432/lumia_test
+      DIRECT_URL: postgresql://lumia:lumia_ci_password@localhost:5432/lumia_test
+      AUTH_SECRET: ci-test-auth-secret-at-least-32-chars-long
+      STORAGE_PROVIDER: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx drizzle-kit push --force
+      - run: npm run test:integration
+
+  e2e-tests:
+    name: E2E Tests (Playwright)
+    runs-on: ubuntu-latest
+    needs: lint-and-typecheck
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lumia
+          POSTGRES_PASSWORD: lumia_ci_password
+          POSTGRES_DB: lumia_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://lumia:lumia_ci_password@localhost:5432/lumia_e2e
+      DIRECT_URL: postgresql://lumia:lumia_ci_password@localhost:5432/lumia_e2e
+      AUTH_SECRET: ci-e2e-auth-secret-at-least-32-chars-long
+      STORAGE_PROVIDER: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx drizzle-kit push --force
+      - run: npm run db:seed
+      - run: npm run test:e2e -- --project=chromium
+
+  security-checks:
+    name: Security & OWASP Checks
+    runs-on: ubuntu-latest
+    needs: lint-and-typecheck
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:security
+      - run: npm audit --audit-level=high || true
+      - name: Semgrep SAST
+        uses: returntocorp/semgrep-action@v1
+        continue-on-error: true
+        with:
+          config: p/typescript p/nextjs p/owasp-top-ten
