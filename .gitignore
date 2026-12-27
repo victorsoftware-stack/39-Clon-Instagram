@@ -44,3 +44,6 @@ next-env.d.ts
 # local uploads (mock adapter)
 /public/uploads/*
 !/public/uploads/.gitkeep
+
+.vercel
+.env*
