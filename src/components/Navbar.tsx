@@ -5,8 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bell,
-  Camera,
   Compass,
+  Crown,
   Globe,
   Home,
   LogIn,
@@ -75,7 +75,7 @@ export function Navbar({ onOpenCreate }: NavbarProps) {
         <div>
           <Link href="/" className="mb-8 flex items-center gap-3 px-2">
             <div className="lumia-gradient flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-sm">
-              <Camera className="h-5 w-5" />
+              <Crown className="h-5 w-5" />
             </div>
             <div>
               <span className="text-xl font-bold tracking-tight">{t.appName}</span>
@@ -177,7 +177,7 @@ export function Navbar({ onOpenCreate }: NavbarProps) {
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-zinc-200/80 bg-white/85 px-4 py-3 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/85 md:hidden">
         <Link href="/" className="flex items-center gap-2">
           <div className="lumia-gradient flex h-8 w-8 items-center justify-center rounded-xl text-white">
-            <Camera className="h-4 w-4" />
+            <Crown className="h-4 w-4" />
           </div>
           <span className="text-lg font-bold tracking-tight">{t.appName}</span>
         </Link>

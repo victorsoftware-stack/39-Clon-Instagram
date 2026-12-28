@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Camera, X } from "lucide-react";
+import { Crown, X } from "lucide-react";
 import { useApp } from "./Providers";
 
 export function AuthModal() {
@@ -75,7 +75,7 @@ export function AuthModal() {
 
         <div className="mb-6 flex flex-col items-center text-center">
           <div className="lumia-gradient mb-3 flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-md">
-            <Camera className="h-6 w-6" />
+            <Crown className="h-6 w-6" />
           </div>
           <h2 className="text-xl font-bold tracking-tight">{t.auth.welcomeTitle}</h2>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">

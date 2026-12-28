@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Compass } from "lucide-react";
+import { Crown } from "lucide-react";
 import { PostCard } from "@/components/PostCard";
 import { useApp } from "@/components/Providers";
 import { StoriesBar } from "@/components/StoriesBar";
@@ -87,7 +87,7 @@ export default function HomePage() {
           </div>
         ) : posts.length === 0 ? (
           <div className="rounded-2xl border border-zinc-200 bg-white/85 p-10 text-center dark:border-zinc-800 dark:bg-zinc-950/85">
-            <Compass className="mx-auto mb-3 h-10 w-10 text-orange-500" />
+            <Crown className="mx-auto mb-3 h-10 w-10 text-emerald-600 dark:text-emerald-400" />
             <h2 className="text-lg font-bold">{t.feed.emptyTitle}</h2>
             <p className="mt-1 text-sm text-zinc-500">{t.feed.emptySubtitle}</p>
             <Link

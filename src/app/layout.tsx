@@ -4,9 +4,9 @@ import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Lumia — Visual Social Network",
+  title: "Gambit — Red Social de Ajedrez",
   description:
-    "Share photography, carousels, and 24h stories on a privacy-first visual social network.",
+    "Comparte partidas, posiciones tácticas, estudios de aperturas y momentos de torneo en una red social visual para ajedrecistas.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
